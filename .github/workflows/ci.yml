@@ -1,0 +1,16 @@
+# GitHub Agent Lab — workflow CI propus (adaptează pașii la proiectul tău)
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - run: cargo test
+      - run: cargo clippy --all-targets
